@@ -6,8 +6,8 @@ A Windows 11 PowerShell package that helps keep an nCore account active. When du
 
 ## Features
 
-- 30-day check interval.
-- Runs at Windows user logon and retries every 30 minutes while a check is due.
+- 24-hour check interval.
+- Runs at Windows startup, every user logon, and when returning from sleep/hibernation; after a failed due attempt, it retries at most once every 24 hours.
 - Password stored using Windows DPAPI `CurrentUser` protection.
 - Sign-in verification by looking for the profile link on an nCore content page.
 - Windows notifications and logging; passwords and form values are not written to the log.
@@ -33,7 +33,7 @@ The `.cmd` launchers use a temporary `ExecutionPolicy Bypass` only for the Power
 
 - `Install.cmd` – install or update, then immediately try to sign in. During an update, leave the credential prompts blank to keep the previously stored credentials.
 - `Update-Password.cmd` – update the locally DPAPI-protected password. Change the password on the website separately.
-- `Run-Now.cmd` – force an immediate check, regardless of the 30-day interval.
+- `Run-Now.cmd` – force an immediate check, regardless of the 24-hour interval.
 - `Confirm-Success.cmd` – use only after a successful manual sign-in to record your confirmation.
 - `Uninstall.cmd` – remove the scheduled task and desktop shortcuts. The log and encrypted data are retained.
 
