@@ -14,16 +14,18 @@ if ($password.Length -gt 0) {
 }
 
 $source = Join-Path $PSScriptRoot 'Run-Check.ps1'
+$hiddenRunner = Join-Path $PSScriptRoot 'Run-Check-Hidden.vbs'
 $confirm = Join-Path $PSScriptRoot 'Confirm-Success.ps1'
 $update = Join-Path $PSScriptRoot 'Update-Password.ps1'
 $uninstall = Join-Path $PSScriptRoot 'Uninstall.ps1'
-foreach ($file in @($source,$confirm,$update,$uninstall)) { if (-not (Test-Path -LiteralPath $file)) { throw "Hiányzó csomagfájl: $file" } }
+foreach ($file in @($source,$hiddenRunner,$confirm,$update,$uninstall)) { if (-not (Test-Path -LiteralPath $file)) { throw "Hiányzó csomagfájl: $file" } }
 
 # Tasks use the current user's interactive session so notifications and the browser are visible.
 $taskName = 'nCore aktivitás-ellenőrző'
 $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
-$arg = '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}"' -f $source
-$escapedPs = [Security.SecurityElement]::Escape($ps)
+$wscript = Join-Path $env:SystemRoot 'System32\wscript.exe'
+$arg = '//B //NoLogo "{0}"' -f $hiddenRunner
+$escapedPs = [Security.SecurityElement]::Escape($wscript)
 $escapedArg = [Security.SecurityElement]::Escape($arg)
 $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 $startBoundary = [DateTime]::Now.AddMinutes(1).ToString('s')
