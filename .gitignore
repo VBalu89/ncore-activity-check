@@ -1,0 +1,7 @@
+# Runtime data (normally stored under %LOCALAPPDATA%, but never commit it)
+*.log
+credential.json
+state.json
+
+# Downloadable package archives are published separately if needed
+*.zip
