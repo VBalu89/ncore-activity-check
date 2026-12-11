@@ -11,6 +11,7 @@ A Windows 11 PowerShell package that helps keep an nCore account active. When du
 - Password stored using Windows DPAPI `CurrentUser` protection.
 - Sign-in verification by looking for the profile link on an nCore content page.
 - Windows notifications and logging; passwords and form values are not written to the log.
+- A hidden launcher runs scheduled checks without flashing a PowerShell console.
 - Does not bypass CAPTCHA, Cloudflare checks, or other security controls.
 - `.cmd` launchers for install, uninstall, password update, run now, and manual success confirmation.
 
