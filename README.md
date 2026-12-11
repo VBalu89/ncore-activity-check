@@ -11,6 +11,7 @@ Windows 11-es PowerShell-csomag az nCore-fiók időszakos aktivitásának fennta
 - A jelszó Windows DPAPI `CurrentUser` védelemmel tárolódik.
 - Sikerellenőrzés az nCore tartalomoldalán található profilhivatkozással.
 - Windows-értesítés és napló; a jelszó és az űrlapértékek nem kerülnek naplóba.
+- Az ütemezett ellenőrzés rejtett indítóval fut, hogy ne villanjon fel PowerShell-ablak.
 - CAPTCHA-t, Cloudflare-ellenőrzést vagy más biztonsági kaput nem kerül meg.
 - `.cmd` indítók telepítéshez, eltávolításhoz, jelszófrissítéshez, azonnali próbához és kézi siker-visszaigazoláshoz.
 
