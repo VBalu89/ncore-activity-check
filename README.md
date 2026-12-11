@@ -7,7 +7,7 @@ Windows 11-es PowerShell-csomag az nCore-fiók időszakos aktivitásának fennta
 ## Funkciók
 
 - 24 órás ellenőrzési időköz.
-- Futtatás Windows-indításkor, minden felhasználói bejelentkezéskor és alvásból/hibernálásból visszatéréskor; sikertelen, esedékes próbálkozás után legfeljebb 24 óránként újrapróbálkozik.
+- Futtatás minden felhasználói bejelentkezéskor (így újraindítás után is), naponta, valamint alvásból/hibernálásból visszatéréskor; sikertelen, esedékes próbálkozás után legfeljebb 24 óránként újrapróbálkozik.
 - A jelszó Windows DPAPI `CurrentUser` védelemmel tárolódik.
 - Sikerellenőrzés az nCore tartalomoldalán található profilhivatkozással.
 - Windows-értesítés és napló; a jelszó és az űrlapértékek nem kerülnek naplóba.
