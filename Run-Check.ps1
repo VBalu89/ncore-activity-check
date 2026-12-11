@@ -91,12 +91,19 @@ function Save-Success([string]$evidence) {
 }
 
 $now = [DateTime]::UtcNow
+$state = $null
 $last = $null
+$lastAttempt = $null
 if (Test-Path -LiteralPath $statePath) {
-    try { $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json; $last = [DateTime]::Parse($state.LastConfirmedSuccessUtc).ToUniversalTime() }
-    catch { Write-Log 'A státuszfájl nem olvasható; ellenőrzés szükséges.' }
+    try {
+        $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
+        if ($state.LastConfirmedSuccessUtc) { $last = [DateTime]::Parse($state.LastConfirmedSuccessUtc).ToUniversalTime() }
+        if ($state.LastAttemptUtc) { $lastAttempt = [DateTime]::Parse($state.LastAttemptUtc).ToUniversalTime() }
+    }
+    catch { Write-Log 'A státuszfájl nem olvasható; ellenőrzés szükséges.'; $state = $null }
 }
 if (-not $Force -and $last -and ($now - $last).TotalHours -lt 24) { exit 0 }
+if (-not $Force -and $lastAttempt -and ($now - $lastAttempt).TotalHours -lt 24) { exit 0 }
 if (-not (Test-Path -LiteralPath $credentialPath)) { Open-ManualPage 'Nincs tárolt DPAPI-hitelesítő adat; kézi belépés szükséges.'; exit 0 }
 
 try {
@@ -105,6 +112,12 @@ try {
     $securePassword = ConvertTo-SecureString -String ([string]$stored.PasswordDpapi)
     if (-not $username -or $securePassword.Length -eq 0) { throw 'Hiányos hitelesítő adat.' }
 } catch { Open-ManualPage 'A DPAPI-hitelesítő adat nem olvasható ebben a Windows-fiókban; kézi belépés szükséges.'; exit 0 }
+
+$attemptState = [ordered]@{}
+if ($state) { foreach ($property in $state.PSObject.Properties) { $attemptState[$property.Name] = $property.Value } }
+$attemptState['LastAttemptUtc'] = [DateTime]::UtcNow.ToString('o')
+$attemptState | ConvertTo-Json | Set-Content -LiteralPath $statePath -Encoding UTF8
+Write-Log 'Esedékes automatikus belépési próbálkozás indult.'
 
 $cookies = New-Object Net.CookieContainer
 try {
