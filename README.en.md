@@ -7,7 +7,7 @@ A Windows 11 PowerShell package that helps keep an nCore account active. When du
 ## Features
 
 - 24-hour check interval.
-- Runs at Windows startup, every user logon, and when returning from sleep/hibernation; after a failed due attempt, it retries at most once every 24 hours.
+- Runs at every user logon (including after restart), daily, and when returning from sleep/hibernation; after a failed due attempt, it retries at most once every 24 hours.
 - Password stored using Windows DPAPI `CurrentUser` protection.
 - Sign-in verification by looking for the profile link on an nCore content page.
 - Windows notifications and logging; passwords and form values are not written to the log.
