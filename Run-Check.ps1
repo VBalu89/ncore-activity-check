@@ -6,7 +6,7 @@ $data = Join-Path $base 'Data'
 $statePath = Join-Path $data 'state.json'
 $credentialPath = Join-Path $data 'credential.json'
 $logPath = Join-Path $base 'activity.log'
-$loginUrl = [Uri]'https://ncore.pro/login.php?honnan=%2Ftorrents.php'
+$loginUrl = [Uri]'https://ncore.pro/login.php'
 $homeUrl = [Uri]'https://ncore.pro/torrents.php'
 $indexUrl = [Uri]'https://ncore.pro/index.php'
 New-Item -ItemType Directory -Force -Path $data | Out-Null
@@ -86,8 +86,8 @@ function Save-Success([string]$evidence) {
     $now = [DateTime]::UtcNow
     [ordered]@{ LastConfirmedSuccessUtc = $now.ToString('o'); Confirmation = $evidence } |
         ConvertTo-Json | Set-Content -LiteralPath $statePath -Encoding UTF8
-    Write-Log 'Az nCore belépést sikerjelző profilhivatkozás igazolta; 30 napos időköz újraindítva.'
-    Notify 'nCore belépés sikeres' 'Az nCore belépését az oldal profilhivatkozása igazolta. A következő ellenőrzés 30 nap múlva esedékes.'
+    Write-Log 'Az nCore belépést sikerjelző profilhivatkozás igazolta; a következő napi ellenőrzés időzítve.'
+    Notify 'nCore belépés sikeres' 'Az nCore belépését az oldal profilhivatkozása igazolta. A következő ellenőrzés 24 óra múlva esedékes.'
 }
 
 $now = [DateTime]::UtcNow
@@ -96,7 +96,7 @@ if (Test-Path -LiteralPath $statePath) {
     try { $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json; $last = [DateTime]::Parse($state.LastConfirmedSuccessUtc).ToUniversalTime() }
     catch { Write-Log 'A státuszfájl nem olvasható; ellenőrzés szükséges.' }
 }
-if (-not $Force -and $last -and ($now - $last).TotalDays -lt 30) { exit 0 }
+if (-not $Force -and $last -and ($now - $last).TotalHours -lt 24) { exit 0 }
 if (-not (Test-Path -LiteralPath $credentialPath)) { Open-ManualPage 'Nincs tárolt DPAPI-hitelesítő adat; kézi belépés szükséges.'; exit 0 }
 
 try {
@@ -132,14 +132,6 @@ try {
     if (-not $action) { $action = $page.Uri.AbsoluteUri }
     $postUri = [Uri]::new($page.Uri,$action)
     if ($postUri.Scheme -ne 'https' -or $postUri.Host -ne 'ncore.pro') { Open-ManualPage 'A belépési űrlap célcíme eltér az ncore.pro címtől; kérés leállítva.'; exit 0 }
-    if ($postUri.Query -notmatch '(?i)(?:\?|&)honnan=') {
-        $postBuilder = [UriBuilder]::new($postUri)
-        $query = $postUri.Query.TrimStart('?')
-        if ($query) { $query += '&' }
-        $postBuilder.Query = $query + 'honnan=%2Ftorrents.php'
-        $postUri = $postBuilder.Uri
-    }
-
     $inputFields = @{}
     foreach ($tagMatch in [regex]::Matches($form,'(?is)<input\b[^>]*>')) {
         $tag = $tagMatch.Value
