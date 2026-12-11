@@ -6,8 +6,8 @@ Windows 11-es PowerShell-csomag az nCore-fiók időszakos aktivitásának fennta
 
 ## Funkciók
 
-- 30 napos ellenőrzési időköz.
-- Futtatás Windows-bejelentkezéskor, illetve 30 percenkénti újrapróbálkozás esedékes állapotban.
+- 24 órás ellenőrzési időköz.
+- Futtatás Windows-indításkor, minden felhasználói bejelentkezéskor és alvásból/hibernálásból visszatéréskor; sikertelen, esedékes próbálkozás után legfeljebb 24 óránként újrapróbálkozik.
 - A jelszó Windows DPAPI `CurrentUser` védelemmel tárolódik.
 - Sikerellenőrzés az nCore tartalomoldalán található profilhivatkozással.
 - Windows-értesítés és napló; a jelszó és az űrlapértékek nem kerülnek naplóba.
@@ -33,7 +33,7 @@ A `.cmd` indítók csak a saját PowerShell-folyamatukra használnak ideiglenes 
 
 - `Install.cmd` – telepítés vagy frissítés, azonnali próba-belépéssel. Frissítéskor Enterrel hagyd üresen a hitelesítőadat-kéréseket, ha a korábban tárolt adatot meg akarod tartani.
 - `Update-Password.cmd` – a jelszó frissítése a DPAPI-val védett helyi adatban. A weboldalon külön módosítsd a jelszót.
-- `Run-Now.cmd` – az ellenőrzés azonnali futtatása a 30 napos időköztől függetlenül.
+- `Run-Now.cmd` – az ellenőrzés azonnali futtatása a 24 órás időköztől függetlenül.
 - `Confirm-Success.cmd` – csak sikeres kézi belépés után rögzítsd vele a kézi visszaigazolást.
 - `Uninstall.cmd` – az ütemezett feladat és az asztali parancsikonok eltávolítása. A napló és a titkosított adat megmarad.
 
