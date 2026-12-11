@@ -11,4 +11,4 @@ if ($secure.Length -eq 0) { Write-Host 'Nem történt módosítás.'; exit 0 }
 $encrypted = ConvertFrom-SecureString -SecureString $secure
 [ordered]@{ Username = $user; PasswordDpapi = $encrypted; UpdatedUtc = [DateTime]::UtcNow.ToString('o') } |
     ConvertTo-Json | Set-Content -LiteralPath $path -Encoding UTF8
-Write-Host 'A jelszó DPAPI CurrentUser védelemmel frissítve. A program automatikus belépéshez nem használja.'
+Write-Host 'A jelszó DPAPI CurrentUser védelemmel frissítve; az esedékes automatikus belépési próbálkozás ezt az adatot használja.'
